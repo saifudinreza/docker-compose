@@ -1,0 +1,26 @@
+#versi format compose
+version: '3'
+
+#services
+services:
+  #nama service
+  web:
+    #build context
+    build: .
+    #port mapping
+    ports:
+      - "3001:3001"
+    #environment variables
+    environment:
+      - env=development
+
+  db:
+    #image yang digunakan
+    image: mysql:8
+    #environment variables
+    environment:
+      - MYSQL_ROOT_PASSWORD=Masreza2003
+      - MYSQL_DATABASE=docker
+    #port mapping
+    ports:
+      - "3306:3306"
